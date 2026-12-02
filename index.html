@@ -237,7 +237,20 @@
       box-shadow: 0 14px 26px -10px rgba(158, 98, 113, 0.26);
     }
 
-    /* 3D Studio & Hero Vitrine Framing */
+    /* Static Home Hero Vitrine Framing (Immune to Flavour Colour Shifts) */
+    .hero-vitrine {
+      position: relative;
+      border-radius: 1.75rem;
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F7EDF0 58%, #EFE2E8 100%);
+      border: 1px solid rgba(199, 143, 155, 0.42);
+      box-shadow:
+        0 28px 64px -24px rgba(42, 27, 46, 0.20),
+        0 10px 26px -12px rgba(196, 154, 85, 0.18),
+        inset 0 2px 24px rgba(255, 255, 255, 0.92);
+      overflow: hidden;
+    }
+
+    /* 3D Studio Stage Framing (Dynamic Flavour Colour Theme) */
     .stage-frame {
       position: relative;
       border-radius: 1.75rem;
@@ -346,9 +359,10 @@
 
     .gallery-card:hover img { transform: scale(1.055); }
 
-    #menu-section {
+    #menu-section,
+    #gallery-section {
       background-color: var(--menu-bg);
-      transition: background 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: background 0.8s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* Safe progressive scroll reveal (never stuck hidden) */
@@ -419,7 +433,7 @@
       scroll-behavior: auto !important;
     }
 
-    /* Luxury Intro Preloader */
+    /* Luxury 1-Second Couture Intro Preloader */
     #intro-loader {
       position: fixed;
       inset: 0;
@@ -429,63 +443,109 @@
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 50% 42%, rgba(247, 231, 236, 0.9) 0%, rgba(251, 247, 242, 0.98) 55%, #F4ECE4 100%);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        radial-gradient(circle at 50% 45%, rgba(247, 231, 236, 0.94) 0%, rgba(251, 247, 242, 0.99) 56%, #F2E8E2 100%);
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     #intro-loader.is-hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: scale(1.03);
+      transform: translateY(-10px) scale(1.015);
+    }
+
+    .loader-frame {
+      position: relative;
+      padding: 2rem 2.5rem;
     }
 
     .loader-title {
       opacity: 0;
-      transform: translateY(14px);
-      animation: loaderReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+      letter-spacing: 0.12em;
+      transform: translateY(10px) scale(0.98);
+      animation: loaderTitleIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
+    }
+
+    .loader-ornament {
+      width: 64px;
+      height: 1px;
+      margin: 0.85rem auto;
+      background: linear-gradient(90deg, transparent, #C49A55, transparent);
+      transform: scaleX(0);
+      animation: loaderLineExpand 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
     }
 
     .loader-subtitle {
       opacity: 0;
-      transform: translateY(10px);
-      animation: loaderReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+      transform: translateY(6px);
+      animation: loaderSubIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.24s forwards;
     }
 
     .loader-bar-track {
-      width: 180px;
+      width: 160px;
       height: 1.5px;
-      background: rgba(199, 143, 155, 0.28);
+      background: rgba(199, 143, 155, 0.26);
       overflow: hidden;
       border-radius: 9999px;
-      margin-top: 1.5rem;
+      margin-top: 1.15rem;
     }
 
     .loader-bar-fill {
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, #C78F9B 0%, #C49A55 50%, #2A1B2E 100%);
+      background: linear-gradient(90deg, #C78F9B 0%, #C49A55 55%, #2A1B2E 100%);
       transform-origin: left;
       transform: scaleX(0);
-      animation: loaderProgress 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+      animation: loaderProgress 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
     }
 
-    @keyframes loaderReveal {
+    @keyframes loaderTitleIn {
+      to { opacity: 1; letter-spacing: -0.015em; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes loaderSubIn {
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes loaderLineExpand {
+      to { transform: scaleX(1); }
     }
 
     @keyframes loaderProgress {
       to { transform: scaleX(1); }
     }
+
+    /* Adaptive Fluid Typography */
+    .hero-fluid-title {
+      font-size: clamp(2.15rem, 4.6vw, 3.7rem);
+      line-height: 1.07;
+    }
+    .section-fluid-title {
+      font-size: clamp(1.75rem, 3.4vw, 3rem);
+      line-height: 1.12;
+    }
+
+    /* Mobile Navigation Dropdown */
+    #mobile-nav-menu {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    #mobile-nav-menu.open {
+      max-height: 280px;
+      opacity: 1;
+    }
   </style>
 </head>
 <body class="selection:bg-blush-pink/60 selection:text-plum-deep">
 
-  <!-- INTRO LOADING OVERLAY -->
+  <!-- INTRO LOADING OVERLAY (1 SECOND COUTURE REVEAL) -->
   <div id="intro-loader" role="status" aria-live="polite" aria-label="Loading Siva Cakes Tenkasi">
-    <div class="text-center px-6">
-      <p class="loader-subtitle font-display italic text-base sm:text-lg text-rose-deep tracking-[0.18em] mb-2">Artisan 3D Cake Atelier</p>
-      <h2 class="loader-title font-serif text-3xl sm:text-5xl font-semibold tracking-tight text-plum-deep">Siva Cakes Tenkasi</h2>
+    <div class="loader-frame text-center px-6">
+      <h2 class="loader-title font-serif text-3xl sm:text-5xl font-semibold text-plum-deep">Siva Cakes Tenkasi</h2>
+      <div class="loader-ornament"></div>
+      <p class="loader-subtitle font-display italic text-base sm:text-lg text-rose-deep tracking-[0.14em]">Handcrafted Luxury, Freshly Baked</p>
       <div class="loader-bar-track mx-auto">
         <div class="loader-bar-fill"></div>
       </div>
@@ -497,12 +557,9 @@
 
   <!-- FIXED LUXURY HEADER -->
   <header id="site-header" class="glass-header fixed top-0 left-0 right-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] sm:h-[74px] flex items-center justify-between gap-3">
       <a href="#hero" class="flex items-center group shrink-0">
-        <div class="leading-tight">
-          <span class="block font-serif text-lg sm:text-xl font-semibold tracking-tight text-plum-deep">Siva Cakes Tenkasi</span>
-          <span class="block text-[10px] uppercase tracking-[0.24em] text-rose-deep font-medium">Artisan 3D Cake Atelier · Tenkasi</span>
-        </div>
+        <span class="block font-serif text-lg sm:text-xl font-semibold tracking-tight text-plum-deep">Siva Cakes Tenkasi</span>
       </a>
 
       <nav class="hidden md:flex items-center gap-8 text-[13px] tracking-wide font-medium text-plum-deep/85">
@@ -512,14 +569,27 @@
         <button id="open-credits-btn" type="button" class="nav-link-luxury">Contact</button>
       </nav>
 
-      <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-        <button id="open-cart-btn" type="button" class="btn-luxury px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium flex items-center gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button id="open-cart-btn" type="button" class="btn-luxury px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium flex items-center gap-2">
           <i data-lucide="shopping-bag" class="w-4 h-4 text-champagne-light"></i>
           <span class="hidden sm:inline">Order Bag</span>
           <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-champagne-gold text-plum-ink text-[11px] font-bold">0</span>
         </button>
+        <button id="mobile-menu-toggle" type="button" class="md:hidden p-2 rounded-full border border-rose-dusty/35 bg-white/80 text-plum-deep hover:bg-white transition-colors" aria-label="Toggle navigation menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
       </div>
     </div>
+
+    <!-- Responsive Mobile Navigation Bar -->
+    <nav id="mobile-nav-menu" class="md:hidden border-t border-rose-dusty/20 bg-ivory-warm/95 backdrop-blur-md px-5">
+      <div class="py-3.5 flex flex-col gap-2.5 text-sm font-medium text-plum-deep">
+        <a href="#hero" class="mobile-nav-link py-1.5 hover:text-rose-deep transition-colors">Home</a>
+        <a href="#menu-section" class="mobile-nav-link py-1.5 hover:text-rose-deep transition-colors">Our Creations</a>
+        <a href="#craft-section" class="mobile-nav-link py-1.5 hover:text-rose-deep transition-colors">Our Craft</a>
+        <button id="mobile-credits-btn" type="button" class="mobile-nav-link text-left py-1.5 hover:text-rose-deep transition-colors">Contact</button>
+      </div>
+    </nav>
   </header>
 
   <!-- SECTION 1: EDITORIAL HOME HERO -->
@@ -533,69 +603,66 @@
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         <!-- Editorial Copy -->
-        <div class="lg:col-span-6 space-y-7">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/75 border border-rose-dusty/35 backdrop-blur-sm">
-            <span class="w-1.5 h-1.5 rounded-full bg-champagne-gold"></span>
-            <span class="font-display italic text-sm sm:text-base text-rose-deep tracking-wide">Haute Pâtisserie &amp; Bespoke Cakes · Tenkasi</span>
-          </div>
-
-          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.65rem] font-semibold leading-[1.07] tracking-tight text-plum-deep">
+        <div class="lg:col-span-6 space-y-6 sm:space-y-7">
+          <h1 class="font-serif hero-fluid-title font-semibold tracking-tight text-plum-deep">
             Handcrafted Luxury,<br />
             <span class="font-display italic font-medium text-rose-deep text-[1.06em]">Freshly Baked</span> in Tenkasi.
           </h1>
 
-          <p class="text-plum-deep/75 text-base sm:text-[17px] leading-relaxed max-w-xl">
+          <p class="text-plum-deep/75 text-sm sm:text-base lg:text-[17px] leading-relaxed max-w-xl">
             Explore all 19 signature creations—from saffron-steeped <strong class="text-plum-deep font-semibold">Rasmalai</strong> and <strong class="text-plum-deep font-semibold">Gulab Jamun</strong> fusion cakes to <strong class="text-plum-deep font-semibold">Ferrero Rocher</strong>, <strong class="text-plum-deep font-semibold">KitKat</strong>, <strong class="text-plum-deep font-semibold">Dream Cake</strong>, and <strong class="text-plum-deep font-semibold">Lotus Biscoff</strong>—sculpted with silky buttercream relief, glossy mirror drips, and floating flavor garnishes.
           </p>
 
-          <div class="flex flex-wrap items-center gap-3.5 pt-1">
-            <a href="#menu-section" class="btn-luxury px-7 py-3.5 rounded-full text-sm font-medium inline-flex items-center gap-2.5">
+          <div class="flex flex-wrap items-center gap-3 sm:gap-3.5 pt-1">
+            <a href="#menu-section" class="btn-luxury px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-2.5">
               <span>Explore Cakes</span>
               <i data-lucide="arrow-right" class="w-4 h-4 text-champagne-light"></i>
             </a>
-            <a href="#craft-section" class="btn-gold-outline px-6 py-3.5 rounded-full text-sm font-medium inline-flex items-center gap-2">
+            <a href="#craft-section" class="btn-gold-outline px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-medium inline-flex items-center gap-2">
               <span>Our Crafts</span>
             </a>
           </div>
 
           <!-- Refined Architectural Stats Strip -->
-          <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-3">
-            <div class="glass-panel rounded-2xl p-4 flex flex-col justify-center">
-              <p class="font-serif text-2xl sm:text-3xl font-semibold text-plum-deep">19</p>
-              <p class="text-[11px] sm:text-xs text-plum-deep/70 mt-0.5 leading-snug">Signature Flavours</p>
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2 sm:pt-3">
+            <div class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-col justify-center">
+              <p class="font-serif text-xl sm:text-3xl font-semibold text-plum-deep">19</p>
+              <p class="text-[10px] sm:text-xs text-plum-deep/70 mt-0.5 leading-snug">Signature Flavours</p>
             </div>
-            <div class="glass-panel rounded-2xl p-4 flex flex-col justify-center">
-              <p class="font-serif text-2xl sm:text-3xl font-semibold text-plum-deep">100%</p>
-              <p class="text-[11px] sm:text-xs text-plum-deep/70 mt-0.5 leading-snug">Freshly Baked Daily</p>
+            <div class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-col justify-center">
+              <p class="font-serif text-xl sm:text-3xl font-semibold text-plum-deep">100%</p>
+              <p class="text-[10px] sm:text-xs text-plum-deep/70 mt-0.5 leading-snug">Freshly Baked Daily</p>
             </div>
-            <div class="glass-panel rounded-2xl p-4 flex flex-col justify-center">
-              <p class="font-serif text-xl sm:text-2xl font-semibold text-plum-deep">Tenkasi</p>
-              <p class="text-[11px] sm:text-xs text-plum-deep/70 mt-0.5 leading-snug">Same-Day Delivery</p>
+            <div class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-col justify-center">
+              <p class="font-serif text-lg sm:text-2xl font-semibold text-plum-deep">Tenkasi</p>
+              <p class="text-[10px] sm:text-xs text-plum-deep/70 mt-0.5 leading-snug">Same-Day Delivery</p>
             </div>
           </div>
         </div>
 
-        <!-- Hero Animation Vitrine Stage -->
+        <!-- Hero Animation Vitrine Stage (Canvas-Rendered: Zero Download/PiP, Plays Once When Viewed) -->
         <div class="lg:col-span-6 flex items-center">
-          <div id="hero-3d-wrapper" class="stage-frame h-[440px] sm:h-[520px] lg:h-[590px] w-full overflow-hidden p-2 sm:p-2.5">
-            <div class="relative w-full h-full rounded-[1.35rem] overflow-hidden border border-champagne-gold/30">
+          <div id="hero-3d-wrapper" class="hero-vitrine h-[340px] sm:h-[460px] lg:h-[540px] w-full overflow-hidden p-2 sm:p-2.5 select-none">
+            <div class="relative w-full h-full rounded-[1.35rem] overflow-hidden border border-champagne-gold/30" oncontextmenu="return false;">
               <video
                 id="hero-showcase-video"
-                autoplay
                 muted
-                loop
                 playsinline
                 preload="auto"
-                class="w-full h-full object-cover"
-                aria-label="Siva Cakes Tenkasi Showcase Animation"
+                disablePictureInPicture
+                disableRemotePlayback
+                controlsList="nodownload noplaybackrate noremoteplayback"
+                draggable="false"
+                aria-hidden="true"
+                style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;"
               ></video>
+              <canvas
+                id="hero-video-canvas"
+                oncontextmenu="return false;"
+                class="w-full h-full block select-none pointer-events-none"
+                aria-label="Siva Cakes Tenkasi Showcase Animation"
+              ></canvas>
               <div class="stage-vignette"></div>
-              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between pointer-events-none">
-                <span class="px-3.5 py-1.5 rounded-full bg-plum-deep/80 backdrop-blur-md text-ivory-warm text-[11px] tracking-wider uppercase font-medium border border-champagne-gold/35">
-                  Atelier Showcase
-                </span>
-                <span class="font-display italic text-sm text-ivory-warm drop-shadow">Freshly Crafted in Tenkasi</span>
-              </div>
             </div>
           </div>
         </div>
@@ -607,11 +674,10 @@
   <section id="menu-section" class="atelier-grain relative py-20 lg:py-28 border-t border-rose-dusty/20">
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Heading + Category Navigation -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 fade-reveal">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-8 fade-reveal">
         <div>
-          <span class="font-display italic text-base sm:text-lg text-rose-deep font-medium tracking-wide">Siva Cakes 3D Showroom</span>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-plum-deep mt-1.5 tracking-tight">
-            Customize All 19 Signature Cakes
+          <h2 class="font-serif section-fluid-title font-semibold text-plum-deep tracking-tight">
+            Our Creations
           </h2>
         </div>
 
@@ -639,7 +705,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         <!-- 3D Interactive Studio Stage -->
         <div class="lg:col-span-7 flex fade-reveal">
-          <div class="stage-frame h-[450px] sm:h-[530px] lg:h-full lg:min-h-[650px] w-full">
+          <div class="stage-frame h-[360px] sm:h-[480px] lg:h-full lg:min-h-[620px] w-full">
             <canvas id="menu-cake-canvas" aria-label="Interactive 3D Custom Cake Viewer"></canvas>
             <div class="stage-vignette"></div>
 
@@ -744,7 +810,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 fade-reveal">
         <div>
           <span class="font-display italic text-base sm:text-lg text-rose-deep font-medium tracking-wide">Siva Cakes Tenkasi Menu</span>
-          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-plum-deep mt-1.5 tracking-tight">
+          <h2 class="font-serif section-fluid-title font-semibold text-plum-deep mt-1.5 tracking-tight">
             All 19 Handcrafted Creations
           </h2>
         </div>
@@ -762,7 +828,7 @@
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-14 fade-reveal">
         <span class="font-display italic text-base sm:text-lg text-rose-deep font-medium tracking-wide">Siva Cakes Craftsmanship</span>
-        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-plum-deep mt-1.5 tracking-tight">
+        <h2 class="font-serif section-fluid-title font-semibold text-plum-deep mt-1.5 tracking-tight">
           Baked with Passion in Tenkasi
         </h2>
         <p class="text-sm sm:text-base text-plum-deep/75 mt-3.5 leading-relaxed">
@@ -846,15 +912,7 @@
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-10 border-b border-white/10">
         <div class="md:col-span-5 space-y-3">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-champagne-gold/15 border border-champagne-gold/50 flex items-center justify-center">
-              <span class="font-display italic text-base text-champagne-light">SC</span>
-            </div>
-            <div>
-              <span class="font-serif text-xl font-semibold text-ivory-warm block leading-tight">Siva Cakes Tenkasi</span>
-              <span class="font-display italic text-xs text-champagne-light tracking-wider">Artisan 3D Cake Atelier · Tenkasi</span>
-            </div>
-          </div>
+          <span class="font-serif text-xl font-semibold text-ivory-warm block leading-tight">Siva Cakes Tenkasi</span>
           <p class="text-xs sm:text-sm text-ivory-warm/70 leading-relaxed max-w-sm">
             Handcrafted luxury celebration cakes baked fresh daily in Tenkasi, Tamil Nadu — 100% eggless options, bespoke themes, and chilled express delivery.
           </p>
@@ -7287,6 +7345,10 @@
       if (menuSec) {
         menuSec.style.background = `linear-gradient(180deg, ${th.bg} 0%, ${th.mid} 55%, ${th.edge} 100%)`;
       }
+      const gallerySec = document.getElementById('gallery-section');
+      if (gallerySec) {
+        gallerySec.style.background = `linear-gradient(180deg, ${th.edge} 0%, ${th.mid} 45%, ${th.bg} 100%)`;
+      }
       const infoCard = document.getElementById('flavour-info-card');
       if (infoCard) {
         infoCard.style.borderColor = th.accent + '55';
@@ -7542,16 +7604,78 @@
       // Luxury intro loading sequence & ./video4_binary.txt MP4 decoder for Siva Cakes Tenkasi
       const introLoader = document.getElementById('intro-loader');
       const heroVideo = document.getElementById('hero-showcase-video');
+      const heroCanvas = document.getElementById('hero-video-canvas');
+      const heroCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
+      const heroSectionEl = document.getElementById('hero');
       let heroVideoReady = false;
+      let introFinished = false;
+      let heroInView = true;
 
-      const playHeroVideo = () => {
-        if (!heroVideo || typeof heroVideo.play !== 'function') return;
+      // Render video frames to canvas with object-fit: cover (prevents browser download/PiP controls completely)
+      const renderHeroFrame = () => {
+        if (!heroCanvas || !heroCtx || !heroVideo || heroVideo.readyState < 2) return;
+        const rect = heroCanvas.parentElement.getBoundingClientRect();
+        const cw = Math.max(1, Math.round(rect.width));
+        const ch = Math.max(1, Math.round(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (heroCanvas.width !== cw * dpr || heroCanvas.height !== ch * dpr) {
+          heroCanvas.width = cw * dpr;
+          heroCanvas.height = ch * dpr;
+        }
+        const vw = heroVideo.videoWidth || cw;
+        const vh = heroVideo.videoHeight || ch;
+        const scale = Math.max((cw * dpr) / vw, (ch * dpr) / vh);
+        const dw = vw * scale;
+        const dh = vh * scale;
+        const dx = ((cw * dpr) - dw) * 0.5;
+        const dy = ((ch * dpr) - dh) * 0.5;
+        heroCtx.drawImage(heroVideo, dx, dy, dw, dh);
+      };
+
+      const heroFrameLoop = () => {
+        requestAnimationFrame(heroFrameLoop);
+        if (heroInView && heroVideo && heroVideo.readyState >= 2) {
+          renderHeroFrame();
+        }
+      };
+      heroFrameLoop();
+
+      const playHeroOnce = () => {
+        if (!heroVideo || !heroVideoReady || !introFinished || !heroInView) return;
         try {
-          if (heroVideo.readyState >= 1) heroVideo.currentTime = 0;
+          heroVideo.loop = false;
+          heroVideo.currentTime = 0;
           const pr = heroVideo.play();
           if (pr && typeof pr.catch === 'function') pr.catch(() => {});
         } catch (_) {}
       };
+
+      if (heroVideo) {
+        heroVideo.addEventListener('loadeddata', () => {
+          heroVideoReady = true;
+          renderHeroFrame();
+          if (introFinished && heroInView) playHeroOnce();
+        });
+        heroVideo.addEventListener('ended', () => {
+          renderHeroFrame(); // Hold cleanly on final frame without looping
+        });
+      }
+
+      // Replay once whenever user scrolls back to view the Home hero section
+      if ('IntersectionObserver' in window && heroSectionEl) {
+        const heroIO = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const wasInView = heroInView;
+            heroInView = entry.isIntersecting;
+            if (heroInView && !wasInView && introFinished && heroVideoReady) {
+              playHeroOnce();
+            } else if (!heroInView && heroVideo && !heroVideo.paused) {
+              try { heroVideo.pause(); } catch (_) {}
+            }
+          });
+        }, { threshold: 0.35 });
+        heroIO.observe(heroSectionEl);
+      }
 
       (async () => {
         if (!heroVideo) return;
@@ -7578,26 +7702,43 @@
             const blobUrl = URL.createObjectURL(new Blob([finalBytes], { type: 'video/mp4' }));
             heroVideo.src = blobUrl;
             heroVideo.load();
-            heroVideoReady = true;
-            playHeroVideo();
             return;
           }
         } catch (_) {}
-        // Graceful fallback if ./video4.mp4 is hosted directly
         try {
           heroVideo.src = './video4.mp4';
           heroVideo.load();
-          playHeroVideo();
         } catch (_) {}
       })();
 
       const dismissIntro = () => {
         if (!introLoader || introLoader.classList.contains('is-hidden')) return;
         introLoader.classList.add('is-hidden');
-        if (heroVideoReady || (heroVideo && heroVideo.src)) playHeroVideo();
-        setTimeout(() => { if (introLoader && introLoader.parentNode) introLoader.style.display = 'none'; }, 800);
+        introFinished = true;
+        playHeroOnce();
+        setTimeout(() => { if (introLoader && introLoader.parentNode) introLoader.style.display = 'none'; }, 520);
       };
-      setTimeout(dismissIntro, state.reducedMotion ? 150 : 1450);
+      setTimeout(dismissIntro, state.reducedMotion ? 100 : 1000);
+
+      // Mobile Navigation Toggle
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav-menu');
+      if (mobileToggle && mobileNav) {
+        mobileToggle.addEventListener('click', () => {
+          const isOpen = mobileNav.classList.toggle('open');
+          mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        mobileNav.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileNav.classList.remove('open');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+      const mobileCreditsBtn = document.getElementById('mobile-credits-btn');
+      if (mobileCreditsBtn) {
+        mobileCreditsBtn.addEventListener('click', () => toggleOverlay('credits-modal', true));
+      }
 
       renderFlavourSelector();
       renderGallery();
